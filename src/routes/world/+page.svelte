@@ -1,6 +1,17 @@
 <script lang="ts">
     import { goto } from "$app/navigation";
     import { currentWorldPathStore } from "$lib/stores";
+    import { invoke } from "@tauri-apps/api/tauri";
+    import { onMount } from "svelte";
+
+    onMount(async () => {
+        let path = $currentWorldPathStore;
+        
+        let contents: string = await invoke("deserialize_nbt_file", {path: path + "\\level.dat"});
+        
+        let data = JSON.parse(contents);
+        console.log(data);
+    });
 </script>
 
 <div class="flex w-full items-center justify-around">
